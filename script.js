@@ -1,6 +1,6 @@
 
 
-const url = https://geocoding-api.open-meteo.com/v1/search?name=Shreveport&count=1&latitude=32.52515&longitude=-93.75018
+const url = "https://geocoding-api.open-meteo.com/v1/search?name=Shreveport&count=1&latitude=32.52515&longitude=-93.75018";
 const button = document.getElementById("check-btn");
 const weatherArea = document.getElementById("weather");
 
