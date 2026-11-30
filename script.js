@@ -1,6 +1,7 @@
 
 
 const url = "https://geocoding-api.open-meteo.com/v1/search?name=Shreveport&count=1&latitude=32.52515&longitude=-93.75018";
+"https://api.open-meteo.com/v1/forecast?latitude=52.52&longitude=13.41&current=temperature_2m,is_day,wind_speed_10m,weather_code&timezone=auto&wind_speed_unit=mph&temperature_unit=fahrenheit";
 const button = document.getElementById("check-btn");
 const weatherArea = document.getElementById("weather");
 
@@ -27,7 +28,7 @@ async function getWeather() {
     // Time
     const time = document.createElement("p");
     time.className = "fs-4";
-    time.textContent = "Time: " + new Date(data.current.time).toLocaleString() ;
+    time.textContent = "Time: " + new Date(data.current.time).toLocaleString() + " " + data.timezone;
 
     weatherArea.appendChild(time);
     
