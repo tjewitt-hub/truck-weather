@@ -14,8 +14,23 @@ async function getWeather() {
     const temp = document.createElement("p");
     temp.className = "fs-4";
     temp.textContent = "Temperature: " + data.current.temperature_2m + " " +  data.current_units temperature_2m;
-
+    
     weatherArea.appendChild(temp);
+
+    // Wind Speed
+    const wind = document.createElement("p");
+    wind.className = "fs-4";
+    wind.textContent = "Wind Speed: " + data.current.wind_speed_10m + " " + data.current_units.wind_speed_10m;
+
+    weatherArea.appendChild(wind);
+
+    // Time
+    const time = document.createElement("p");
+    time.className = "fs-4";
+    time.textContent = "Time: " + new Date(data.current.time).toLocaleString() ;
+
+    weatherArea.appendChild(time);
+    
 }
 
 button.addEventListener("click", getWeather);
