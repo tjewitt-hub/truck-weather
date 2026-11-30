@@ -1,15 +1,22 @@
 
 
-const url = "https://geocoding-api.open-meteo.com/v1/search?name=Shreveport&count=1&latitude=32.52515&longitude=-93.75018";
+const url = //"https://geocoding-api.open-meteo.com/v1/search?name=Shreveport&count=1&latitude=32.52515&longitude=-93.75018";
 "https://api.open-meteo.com/v1/forecast?latitude=52.52&longitude=13.41&current=temperature_2m,is_day,wind_speed_10m,weather_code&timezone=auto&wind_speed_unit=mph&temperature_unit=fahrenheit";
 const button = document.getElementById("check-btn");
 const weatherArea = document.getElementById("weather");
 
 
 async function getWeather() {
+    weatherArea.textContent = "";
+    weatherArea.className = "card shadow-sm p-4 w-50 m-auto";
     const response = await fetch(url);
     const data = await response.json();
     console.log(data);
+
+    const icon = document.createElement("p");
+    icon.className = "fs-4";
+    icon.textContent = getIcon(data.current.weather_code);
+    weatherArea.appendChild(icon);
 
     //Temp
     const temp = document.createElement("p");
@@ -35,3 +42,16 @@ async function getWeather() {
 }
 
 button.addEventListener("click", getWeather);
+
+function getIcon(code) {
+    if(code === 0) return "☀️ Clear";
+    if (code <= 2) return "🌤️ Partly Cloudy";
+    if (code === 3) return "☁️ Cloudy";
+    if (code <= 48) return "🌫️ Fog";
+    if (code <= 57) return "🌦️ Drizzle";
+    if (code <= 67) return "🌧️ Rain";
+    if (code <= 77) return "🌨️ Snow";
+    if (code <= 82) return "🌧️ Showers";
+    if (code <= 86) return "❄️ Heavy Snow Storm";
+    return "⛈️  Heavy Thunderstorm";
+}
